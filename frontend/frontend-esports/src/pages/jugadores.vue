@@ -77,6 +77,7 @@
     temporizador = setTimeout(cargar, 350)
   })
 
+
   const dialogo = ref(false)
   const editandoId = ref(null)
   const guardando = ref(false)
@@ -175,6 +176,7 @@
     </div>
     <p class="text-medium-emphasis mb-4">Filtra por rol o estado, o busca por nickname.</p>
 
+    <!-- Filtros -->
     <v-row dense>
       <v-col cols="12" md="5">
         <v-text-field
@@ -208,6 +210,7 @@
       </v-col>
     </v-row>
 
+    <!-- Tabla -->
     <v-data-table
       class="mt-4 esports-table"
       :headers="headers"
@@ -239,6 +242,7 @@
       </template>
     </v-data-table>
 
+    <!-- Crear / editar -->
     <v-dialog v-model="dialogo" max-width="480" persistent>
       <v-card :title="editandoId === null ? 'Nuevo jugador' : 'Editar jugador'">
         <v-card-text>
@@ -258,6 +262,7 @@
       </v-card>
     </v-dialog>
 
+    <!-- Confirmación de eliminación -->
     <v-dialog v-model="dialogoEliminar" max-width="420">
       <v-card title="Eliminar jugador">
         <v-card-text>

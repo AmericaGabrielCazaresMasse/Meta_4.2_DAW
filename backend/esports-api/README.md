@@ -37,13 +37,13 @@ DB_PASS=tu_password
 CREATE DATABASE esports_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-3. Ejecuta las migraciones:
+3. Ejecuta las migraciones y los seeders (datos iniciales: admin del `.env`, 6 jugadores, 2 rosters y sus asignaciones):
 
 ```bash
-npx sequelize-cli db:migrate
+npm run db:setup
 ```
 
-Para deshacerlas: `npm run db:migrate:undo`.
+Equivale a `npm run db:migrate && npm run db:seed`. Para deshacerlos: `npm run db:seed:undo` y `npm run db:migrate:undo`.
 
 ## Uso
 
@@ -91,19 +91,22 @@ src/
 ├── controllers/   reciben la petición y responden
 ├── docs/          openapi.yaml y Swagger UI
 ├── middlewares/   manejo de errores
+├── migrations/    migraciones de Sequelize (dentro de src)
 ├── models/        modelos de Sequelize y relaciones
 ├── routes/        definición de rutas
+├── seeders/       datos iniciales (dentro de src)
 ├── services/      lógica y reglas de negocio
 ├── utils/         errores HTTP
 ├── app.js
 └── server.js
-migrations/        migraciones de Sequelize
 tests/api.http     pruebas para REST Client
 ```
 
 ## Nota técnica
 
 Los archivos `.sequelizerc` y `src/config/database.cjs` están ambos en CommonJS porque `sequelize-cli` no logró leer la configuración estando en formato ES Module . El resto del proyecto junto a las migraciones utilizan ES Modules.
+
+Las asignaciones no tienen servicio ni controlador aparte: son la relación N:M del roster y viven en `rosters.service.js` / `rosters.controller.js`, con una sola función para leer los jugadores de un roster, usada tanto por el detalle del roster como por el listado de asignaciones. Las tablas se llaman en español (`jugadores`, `rosters`, `roster_jugadores`, `usuarios`) con `tableName` explícito en cada modelo: sin él, Sequelize pluraliza en inglés y la tabla de jugadores se llamaría `Jugadors`. La relación Roster <-> Jugador es solo los dos `belongsToMany` de `src/models/index.js`, con `through: 'RosterJugador'` y `onDelete: 'CASCADE'`; las asignaciones se hacen con los mixins que genera esa relación (`roster.addJugadores()`, `roster.getJugadores()`, `roster.hasJugadores()`, `roster.removeJugadores()`, `roster.countJugadores()`; en plural, porque Sequelize singulariza «jugadores» como «jugadore»), no consultando el modelo intermedio directamente.
 
 ## Alumno(a):
 

@@ -12,6 +12,7 @@ Aplicación para gestionar jugadores y rosters de League of Legends, con dos rol
 - **Frontend:** Vue 3 y Vuetify (JavaScript) en `frontend/frontend-esports`
 - **Autorización:** JWT en cookie HTTP-Only + token CSRF en el header `x-csrf-token`
 - **Pruebas:** suite de validación en Playwright en `frontend/frontend-esports/tests`
+- **Diseño:** tema propio oscuro esports en `frontend/frontend-esports/src/plugins/vuetify.ts` (azul noche `#091428`, dorado `#C8AA6E`, teal `#0AC8B9`), con chips de color por rol de juego y barra de titulares en el detalle del roster.
 
 ## Requisitos
 
@@ -77,9 +78,13 @@ un jugador puede estar en varios rosters y al eliminar un roster los jugadores p
 
 ## Pruebas de validación (Playwright)
 
-La suite cubre cada funcionalidad: navegación pública, autenticación, CRUD de jugadores y rosters, asignaciones y reglas de negocio, y seguridad JWT + CSRF. Los datos de prueba se crean por API con nombres únicos y se eliminan al final.
+La suite cubre cada funcionalidad: navegación pública, autenticación, CRUD de
+jugadores y rosters, asignaciones y reglas de negocio, y seguridad JWT + CSRF.
+Los datos de prueba se crean por API con nombres únicos y se eliminan al final.
 
-Requisitos previos: MySQL corriendo, base de datos creada, migraciones aplicadas y usuario Admin creado (ver la sección Backend). La suite levanta sola el frontend y el backend si no están corriendo.
+Requisitos previos: MySQL corriendo, base de datos creada, migraciones
+aplicadas y usuario Admin creado (ver la sección Backend). La suite levanta
+sola el frontend y el backend si no están corriendo.
 
 ```bash
 cd frontend/frontend-esports
@@ -88,7 +93,7 @@ npx playwright install chromium   # solo la primera vez (descarga el navegador)
 npm test
 ```
 
-Las pruebas inician sesión con el Admin. Define las variables de entorno para admin y contraseña antes de correrlas:
+Las pruebas inician sesión con el Admin. Define las variables de entorno para tu Admin antes de correrlas:
 
 ```bash
 E2E_ADMIN_USER=tu_usuario E2E_ADMIN_PASS=tu_contrasena npm test

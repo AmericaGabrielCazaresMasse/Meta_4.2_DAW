@@ -22,25 +22,20 @@ const Roster = defineRoster(sequelize);
 const RosterJugador = defineRosterJugador(sequelize);
 const Usuario = defineUsuario(sequelize);
 
-
-Jugador.belongsToMany(Roster, {
-  through: RosterJugador,
-  foreignKey: 'id_jugador',
-  otherKey: 'id_roster',
-  as: 'rosters',
-});
-
 Roster.belongsToMany(Jugador, {
-  through: RosterJugador,
+  through: 'RosterJugador',
   foreignKey: 'id_roster',
   otherKey: 'id_jugador',
   as: 'jugadores',
+  onDelete: 'CASCADE',
 });
 
-
-Roster.hasMany(RosterJugador, { foreignKey: 'id_roster', as: 'asignaciones', onDelete: 'CASCADE' });
-RosterJugador.belongsTo(Roster, { foreignKey: 'id_roster', as: 'roster' });
-Jugador.hasMany(RosterJugador, { foreignKey: 'id_jugador', as: 'asignaciones', onDelete: 'CASCADE' });
-RosterJugador.belongsTo(Jugador, { foreignKey: 'id_jugador', as: 'jugador' });
+Jugador.belongsToMany(Roster, {
+  through: 'RosterJugador',
+  foreignKey: 'id_jugador',
+  otherKey: 'id_roster',
+  as: 'rosters',
+  onDelete: 'CASCADE',
+});
 
 export { sequelize, Jugador, Roster, RosterJugador, Usuario };

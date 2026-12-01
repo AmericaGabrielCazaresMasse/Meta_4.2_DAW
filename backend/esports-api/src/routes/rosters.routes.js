@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import * as controller from '../controllers/rosters.controller.js';
-import * as asignaciones from '../controllers/asignaciones.controller.js';
 
 const router = Router();
 
@@ -10,9 +9,10 @@ router.post('/', controller.crear);
 router.put('/:id', controller.actualizar);
 router.delete('/:id', controller.eliminar);
 
-router.get('/:id/jugadores', asignaciones.listar);
-router.post('/:id/jugadores', asignaciones.asignar);
-router.put('/:id/jugadores/:id_jugador', asignaciones.cambiarRol);
-router.delete('/:id/jugadores/:id_jugador', asignaciones.quitar);
+// Asignaciones de jugadores a un roster (parte del roster, no un recurso aparte).
+router.get('/:id/jugadores', controller.listarAsignaciones);
+router.post('/:id/jugadores', controller.asignarJugador);
+router.put('/:id/jugadores/:id_jugador', controller.cambiarRolJugador);
+router.delete('/:id/jugadores/:id_jugador', controller.quitarJugador);
 
 export default router;

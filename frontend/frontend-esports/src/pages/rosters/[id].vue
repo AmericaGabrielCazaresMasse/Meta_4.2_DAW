@@ -53,7 +53,6 @@
     () => roster.value?.jugadores.filter((j) => j.rol_en_roster === 'Titular').length ?? 0,
   )
 
-  // Jugadores que todavía no están en este roster
   const disponibles = computed(() => {
     const asignados = new Set(roster.value?.jugadores.map((j) => j.id) ?? [])
     return todosLosJugadores.value
@@ -82,7 +81,7 @@
     }
   })
 
-
+  // ---- Asignar ----
   const dialogo = ref(false)
   const guardando = ref(false)
   const asignacion = reactive({ id_jugador: null, rol_en_roster: 'Titular' })
@@ -108,7 +107,6 @@
       mostrar('Jugador asignado')
       await cargar()
     } catch (e) {
-      // 409: 5 titulares, rol repetido o jugador ya asignado. El diálogo sigue abierto
       errorAsignar.value = mensajeError(e)
     } finally {
       guardando.value = false
@@ -221,6 +219,7 @@
       </v-data-table>
     </template>
 
+    <!-- Asignar jugador -->
     <v-dialog v-model="dialogo" max-width="460" persistent>
       <v-card title="Asignar jugador">
         <v-card-text>
@@ -248,6 +247,7 @@
       </v-card>
     </v-dialog>
 
+    <!-- Confirmar quitar -->
     <v-dialog v-model="dialogoQuitar" max-width="420">
       <v-card title="Quitar del roster">
         <v-card-text>

@@ -61,7 +61,7 @@
     temporizador = setTimeout(cargar, 350)
   })
 
-  // ---- Crear / editar ----
+
   const dialogo = ref(false)
   const editandoId = ref(null)
   const guardando = ref(false)
